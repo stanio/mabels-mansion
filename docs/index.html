@@ -128,8 +128,7 @@ for Commodore 64 by <span itemprop="author">The Vortex</span>.</p>
 worth of treasure:</p>
 
 <figure>
-  <img alt="$ 356260" src="the-end.png" width="256" height="192"
-      id="end-screen" title="Click to toggle animation">
+  <img alt="$ 356260" src="the-end.png" width="256" height="192" id="end-screen">
   <figcaption>Ending screen (Barney jumps from joy)</figcaption>
 </figure>
 
@@ -137,6 +136,7 @@ worth of treasure:</p>
   (() => {
     let img = document.getElementById("end-screen");
     img.tabIndex = 0;
+    img.title = "Click to toggle animation";
     img.onclick = toggleAnim;
     img.onkeydown = evt => {
       if (evt.keyCode === 32) {
