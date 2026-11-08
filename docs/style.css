@@ -78,7 +78,7 @@ figcaption {
   font-style: italic;
 }
 img[alt="map-navigation"] { max-width: min(calc(100vw - 32px), 100%) }
-td > img:target { outline: thin yellow dashed;
+td > img:target { outline: 2px yellow dashed;
   scroll-margin: calc(1lh + 8px) calc(3ch + 8px); }
 h2:target, :target h2 { background-color: rgba(240, 240, 128, 0.2); }
 
