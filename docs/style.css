@@ -1,5 +1,7 @@
 body {
-  font: 16px/1.4 monospace;
+  font: 16px monospace;
+  font-weight: 350;
+  line-height: 1.4;
   max-width: 80ch;
 }
 .screens {
@@ -58,11 +60,15 @@ h1 + p::before {
 h2 { font-size: 1.4em }
 h3 { font-size: 1.2em }
 kbd {
-  border: solid thin gray;
-  border-radius: 2px;
-  background: silver;
+  border: outset thin #D0C0A0;
+  border-radius: 4px 4.5px 5px 4.5px;
+  border-width: 2px 3px 3px 2px;
+  background: #C0B090;
+  background-image: linear-gradient(to bottom right, #908070, #C0B090, #E0D0A0);
   color: black;
   padding: 0 3px;
+  font-family: monospace;
+  font-weight: 500;
 }
 figure {
   text-align: center;
