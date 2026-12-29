@@ -9,6 +9,7 @@ body {
   border-collapse: separate;
   background: black;
   color: silver;
+  border-right: 2px solid transparent;
 }
 .screens > caption {
   color: CanvasText;
@@ -22,14 +23,12 @@ body {
   padding-bottom: 0;
 }
 .screens > * > tr > th {
-  padding-left: 4px;
-  padding-right: 3px;
-  border-right: 1px solid transparent;
+  padding: 2px 4px;
+  border-right: 2px solid transparent;
 }
 .screens > thead > tr > th {
-  padding: 4px 1ch 3px 1ch;
   border-right: none;
-  border-bottom: 1px solid transparent;
+  border-bottom: 2px solid transparent;
 }
 .screens img {
   display: block;
@@ -73,8 +72,14 @@ figcaption {
   font-style: italic;
 }
 img[alt="map-navigation"] { max-width: min(calc(100vw - 32px), 100%) }
-td > img:target { outline: 2px yellow dashed;
-  scroll-margin: calc(1lh + 8px) calc(3ch + 8px); }
+td > img:focus, td > img:target {
+  outline: 2px yellow dashed;
+  scroll-margin: 2em 4ch;
+  scroll-margin: calc(1lh + 6px) calc(3ch + 10px + 8px);
+  scroll-snap-align: center;
+  scroll-snap-type: both proximity;
+}
+
 h2:target, :target h2 { background-color: rgba(240, 240, 128, 0.2); }
 
 :any-link { scroll-margin: 1lh 2ch }
