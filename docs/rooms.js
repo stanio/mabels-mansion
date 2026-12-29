@@ -2,59 +2,87 @@
   resetRooms();
   document.getElementById("reveal-all").onclick = resetRooms;
 
-  let targetRoom;
-  let savedScroll;
-  let lastScroll = { y: window.scrollY,
-                     x: window.scrollX };
-  let backPos;
+  function ScrollPos(behavior) {
+    this.top = 0;
+    this.left = 0;
+    this.behavior = (behavior === undefined) ? "instant" : behavior;
+  }
+  ScrollPos.prototype.save = function save(target) {
+    this.top = window.scrollY;
+    this.left = window.scrollX;
+    this.target = target;
+  };
+  ScrollPos.prototype.restore = function restore() {
+    if (this.target) {
+      this.target.focus(ScrollPos.PREVENT_SCROLL);
+    }
+    window.scrollTo(this);
+  };
+  ScrollPos.PREVENT_SCROLL = { preventScroll: true };
+  ScrollPos.SMOOTH_CENTER = {
+    behavior: "smooth", block: "center", inline: "center"
+  };
+
+  let currentScroll = new ScrollPos();
+  let backPos = new ScrollPos("smooth");
 
   forEachRoom(img => img.tabIndex = 0);
+
+  if (location.hash.startsWith("#room-")) {
+    focusRoom(location.hash.substring(1), false);
+  }
 
   document.addEventListener("focus", evt => {
     if (evt.target === document) return;
 
-    updateLocation(evt);
+    const target = evt.target;
+    if (isRoomTarget(target)) {
+      let targetHash = "#" + target.id;
+      if (location.hash != targetHash) {
+        replaceHash(targetHash);
+      }
+    }
+    return true;
   }, true);
-  //document.addEventListener("click", evt => {
-  //  updateLocation(evt);
-  //}, true);
 
-  function updateLocation(evt) {
-    if (evt.target.id &&
-        evt.target.localName === "img" &&
-        evt.target.closest("#game-map") &&
-        location.hash != "#" + evt.target.id) {
-      selectTargetRoom(evt.target);
-    } else if (location.hash.startsWith("#room-") &&
-        location.hash != "#" + evt.target.id) {
-      selectTargetRoom(null);
-      evt.target.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
+  document.addEventListener("blur", evt => {
+    if (evt.target === document) return;
+
+    if (location.hash.startsWith("#room-") &&
+        !isRoomTarget(evt.relatedTarget) &&
+        document.activeElement != evt.target &&
+        !replaceHash.adjusting) {
+      replaceHash("");
+    }
+  }, true);
+
+  function isRoomTarget(target) {
+    return target && target.id &&
+      target.localName === "img" &&
+      target.closest("#game-map")
+  }
+
+  function replaceHash(hash) {
+    replaceHash.adjusting = true;
+    currentScroll.save();
+    location.replace(hash || "#");
+    currentScroll.restore();
+    if (hash === "") {
+      history.replaceState(null, null, location.toString().replace(/#$/, ""));
     }
   }
 
-  //document.addEventListener("scroll", updateLastScroll);
-  //document.addEventListener("scrollend", updateLastScroll);
-  //
-  //document.addEventListener("scroll", scrollTargetRoomIntoView);
-  //document.addEventListener("scrollend", scrollTargetRoomIntoView);
-  //window.addEventListener("hashchange", scrollTargetRoomIntoView);
-  //
-  //window.addEventListener("pageshow", () => {
-  //  updateLastScroll();
-  //
-  //  let hash = location.hash;
-  //  if (hash.startsWith("#room-")) {
-  //    savedScroll = { y: window.scrollY,
-  //                    x: window.scrollX };
-  //    focusRoom(hash.substring(1));
-  //  }
-  //});
+  window.addEventListener("hashchange", evt => {
+    replaceHash.adjusting = false;
+    focusRoom(location.hash.substring(1));
+  });
 
   document.body.addEventListener("click", evt => {
     let roomId = getRoomRef(evt.target);
     if (roomId) {
-        focusRoom(roomId);
-        evt.preventDefault();
+      backPos.save(document.activeElement);
+      replaceHash("#" + roomId);
+      evt.preventDefault();
     }
   }, true);
 
@@ -124,68 +152,21 @@
   });
 
   document.body.addEventListener("keydown", evt => {
-    if (evt.keyCode === 8 && backPos) {
-      //if (backPos.focusElem) {
-      //  backPos.focusElem.focus({ preventScroll: true });
-      //  // The `preventScroll` option prevents the `scrollTo`
-      //  // if attempted immediately.
-      //  setTimeout(smoothScrollTo, 0, backPos.y, backPos.x);
-      //} else {
-      //  smoothScrollTo(backPos.y, backPos.x);
-      //}
-      //backPos = null;
-    }
-
-    function smoothScrollTo(y, x) {
-      window.scrollTo({ top: y, left: x, behavior: "smooth" });
+    if (evt.keyCode === 8 && backPos.target) {
+      backPos.restore();
+      backPos.target = null;
     }
   });
 
-  function focusRoom(id) {
-      let room = document.getElementById(id);
-      if (room) {
-        backPos = structuredClone(lastScroll);
-        backPos.focusElem = document.activeElement;
-        //room.focus({ preventScroll: true });
-        room.focus({ smoothScroll: true });
+  function focusRoom(id, scrollIntoView) {
+    let room = id && document.getElementById(id);
+    if (room) {
+      currentScroll.save();
+      room.focus(ScrollPos.PREVENT_SCROLL);
+      currentScroll.restore();
+      if (scrollIntoView || scrollIntoView === undefined) {
+        room.scrollIntoView(ScrollPos.SMOOTH_CENTER);
       }
-  }
-
-  function selectTargetRoom(img) {
-    ////img.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
-    //if (savedScroll) {
-    //  // Prevent scroll into view
-    //} else if (img) {
-    //  savedScroll = { y: lastScroll.y,
-    //                  x: lastScroll.x };
-    //  targetRoom = img;
-    //} else {
-    //  savedScroll = { y: window.scrollY,
-    //                  x: window.scrollX };
-    //}
-    location.replace("#" + (img ? img.id : ""));
-    if (img) {
-      img.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
-    }
-  }
-
-  function updateLastScroll() {
-    lastScroll.y = window.scrollY;
-    lastScroll.x = window.scrollX;
-  }
-
-  function scrollTargetRoomIntoView() {
-    if (savedScroll) {
-      window.scrollTo({ top: savedScroll.y,
-                        left: savedScroll.x,
-                        behavior: "instant" });
-      savedScroll = null;
-    }
-    if (targetRoom) {
-      targetRoom.scrollIntoView({ block: "nearest",
-                                  inline: "nearest",
-                                  behavior: "smooth" });
-      targetRoom = null;
     }
   }
 
