@@ -1,7 +1,7 @@
 body {
-  background-color: light-dark(#AACCFF, Canvas);
-  background-color: light-dark(#CCDDFF, Canvas);
-  color: light-dark(black, CanvasText);
+  background-color: #AACCFF;
+  background-color: #CCDDFF;
+  color: black;
 }
 
 :root { font-size: 150% }
@@ -60,7 +60,66 @@ img {
   vertical-align: bottom;
 }
 
-#update-label {
-  color: light-dark(#BB8800, #FFCC00);
+.update-label {
+  color: #BB8800;
   font-weight: bold;
+}
+.orange-note {
+  color: #BB6600;
+}
+.blue-note {
+  color: #0000FF;
+}
+.green-note {
+  color: #779922;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    background-color: #1A1A1A;
+    color: #EFEFEF;
+  }
+  :link {
+    color: #00A0FF;
+  }
+  :visited {
+    color: #C080FF;
+  }
+  :any-link:active {
+    color: #FF4040;
+  }
+  :focus-visible {
+    outline-color: currentColor;
+  }
+  .update-label {
+    color: #FFCC00;
+  }
+  .orange-note {
+    color: #FF9900;
+  }
+  .blue-note {
+    color: #4488FF;
+  }
+  .green-note {
+    color: #CCFF33;
+  }
+}
+
+@supports (color-scheme: dark) {
+  body {
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  :link {
+    color: LinkText;
+  }
+  :visited {
+    color: VisitedText;
+  }
+  :any-link:active {
+    color: ActiveText;
+  }
 }
