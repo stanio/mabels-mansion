@@ -51,6 +51,9 @@ h1 + p {
 h1 + p::before {
   content: ", ";
 }
+h1 + p > .first-letter {
+  text-transform: lowercase;
+}
 h2 { font-size: 1.4em }
 h3 { font-size: 1.2em }
 kbd {

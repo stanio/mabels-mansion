@@ -23,6 +23,9 @@ h1 + p {
 h1 + p::before {
   content: ", ";
 }
+h1 + p > .first-letter {
+  text-transform: lowercase;
+}
 img {
   max-width: 100%;
 }
