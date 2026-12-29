@@ -1,5 +1,6 @@
 (() => {
   resetRooms();
+  document.getElementById("reveal-all").disabled = false;
   document.getElementById("reveal-all").onclick = resetRooms;
 
   function ScrollPos(behavior) {
