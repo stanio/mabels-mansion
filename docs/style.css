@@ -12,9 +12,13 @@ body {
   border-right: 2px solid transparent;
 }
 .screens > caption {
+  color: black;
   color: CanvasText;
-  background: Canvas;
+  background: transparent;
   font-style: italic;
+}
+label:has(> :disabled) {
+  color: GrayText;
 }
 .screens > tbody > tr > :where(td, th) {
   padding: 0 0 4px 0;
@@ -155,6 +159,9 @@ html, body {
   :focus-visible {
     outline-color: currentColor;
   }
+  .screens > caption {
+    color: #EFEFEF;
+  }
 }
 
 @supports (color-scheme: dark) {
@@ -170,6 +177,9 @@ html, body {
   }
   :any-link:active {
     color: ActiveText;
+  }
+  .screens > caption {
+    color: CanvasText;
   }
 }
 
