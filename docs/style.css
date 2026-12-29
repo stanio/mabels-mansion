@@ -131,3 +131,41 @@ html, body {
     scroll-behavior: auto;
   }
 }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    background-color: #1A1A1A;
+    color: #EFEFEF;
+  }
+  :link {
+    color: #00A0FF;
+  }
+  :visited {
+    color: #C080FF;
+  }
+  :any-link:active {
+    color: #FF4040;
+  }
+  :focus-visible {
+    outline-color: currentColor;
+  }
+}
+
+@supports (color-scheme: dark) {
+  body {
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  :link {
+    color: LinkText;
+  }
+  :visited {
+    color: VisitedText;
+  }
+  :any-link:active {
+    color: ActiveText;
+  }
+}
