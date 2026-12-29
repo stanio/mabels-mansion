@@ -37,12 +37,7 @@ body {
   /* Adjust to 4:3 screen aspect ratio */
   width: 256px;
   height: 192px;
-  aspect-ratio: 4 / 3;
-  width: calc((100vw - 40px - 3ch) / 5);
-  height: auto;
   /*image-rendering: pixelated;*/
-  max-width: 256px;
-  min-width: 192px;
 }
 #reveal-all {
   vertical-align: text-bottom;
@@ -167,5 +162,15 @@ html, body {
   }
   :any-link:active {
     color: ActiveText;
+  }
+}
+
+@supports (aspect-ratio: 4 / 3) {
+  .screens img {
+    aspect-ratio: 4 / 3;
+    width: calc((100vw - 26px - 3ch) / 5);
+    height: auto;
+    max-width: 256px;
+    min-width: 176px;
   }
 }
