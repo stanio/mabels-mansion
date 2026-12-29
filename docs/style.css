@@ -186,7 +186,7 @@ html, body {
 @supports (aspect-ratio: 4 / 3) {
   .screens img {
     aspect-ratio: 4 / 3;
-    width: calc((100vw - 26px - 3ch) / 5);
+    width: calc((100vw - 35px - 3ch) / 5);
     height: auto;
     max-width: 256px;
     min-width: 176px;
