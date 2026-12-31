@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg"
-    width="770" height="578" viewBox="-1 -1 770 578" paint-order="markers stroke fill">
+    width="770" height="578" viewBox="-1 -1 770 578" preserveAspectRatio="none" paint-order="markers stroke fill">
   <title>Door and floor navigation (Mabel's Mansion)</title>
   <style>
     :root { color: white; fill: white;

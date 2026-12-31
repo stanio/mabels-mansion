@@ -5,9 +5,18 @@
   height: 192px;
 }
 
+img[src="navigation.svg"] {
+  /* preserveAspectRatio="none" */
+  width: 722px;
+  height: 578px;
+}
+
 @supports (aspect-ratio: 5 / 4) {
-  /* Pixel aspect ratio 6:7 = DAR(5/4) / SAR(280/192) */
-  /* https://pineight.com/mw/page/Dot_clock_rates.xhtml */
+  /* SAR(280/192) × PAR(6/7) = DAR(5/4)
+   * https://pineight.com/mw/page/Dot_clock_rates.xhtml
+   * DAR - display aspect ratio,
+   * PAR - pixel aspect ratio,
+   * SAR - storage aspect ratio */
   #end-screen, #room-preview {
     aspect-ratio: 5 / 4;
     width: auto;
@@ -19,5 +28,10 @@
     height: auto;
     max-width: 240px;
     min-width: 160px;
+  }
+
+  img[src="navigation.svg"] {
+    aspect-ratio: 5 / 4;
+    height: auto;
   }
 }
