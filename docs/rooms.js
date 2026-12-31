@@ -100,29 +100,42 @@
 
   ["mouseover", "focus"].forEach(type => {
     document.body.addEventListener(type, evt => {
-      let roomId = getRoomRef(evt.target);
-      if (roomId) {
-        preview.alt = roomId;
-        updatePreviewSrc();
-
-        // 256x192 - preview dimensions, 22 - text line height
-        let vport = document.documentElement;
-        let anchor = evt.target;
-        let x = anchor.offsetLeft + Math.min(0,
-            vport.clientWidth + vport.scrollLeft - anchor.offsetLeft - 256);
-        let y = anchor.offsetTop;
-        y += (y - vport.scrollTop + 192 + 22 > vport.clientHeight) ? -192 : 22;
-
-        preview.style.position = "absolute";
-        preview.style.top = y + "px";
-        preview.style.left = x + "px";
-
-        preview.style.display = "block";
-        previewTrigger = anchor;
-      } else if (previewTrigger != document.activeElement) {
-        preview.style.display = "none";
+      if (showRoomPreview(evt.target) ||
+          previewTrigger == document.activeElement) {
+        return;
       }
-    }, true);
+      // REVISIT: Reset previewTrigger?
+      preview.style.display = "none";
+    }, true); 
+  });
+
+  function showRoomPreview(source) {
+    let roomId = getRoomRef(source);
+    if (roomId) {
+      preview.alt = roomId;
+      updatePreviewSrc();
+
+      // 256x192 - preview dimensions, 22 - text line height
+      let vport = document.documentElement;
+      let anchor = source;
+      let x = anchor.offsetLeft + Math.min(0,
+          vport.clientWidth + vport.scrollLeft - anchor.offsetLeft - 256);
+      let y = anchor.offsetTop;
+      y += (y - vport.scrollTop + 192 + 22 > vport.clientHeight) ? -192 : 22;
+
+      preview.style.position = "absolute";
+      preview.style.top = y + "px";
+      preview.style.left = x + "px";
+
+      preview.style.display = "block";
+      previewTrigger = anchor;
+      return true;
+    }
+    return false;
+  }
+
+  document.addEventListener("scrollend", () => {
+    showRoomPreview(document.activeElement);
   });
 
   ["mousemove", "click"].forEach(type => {
