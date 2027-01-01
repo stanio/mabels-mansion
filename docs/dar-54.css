@@ -5,8 +5,9 @@
   height: 192px;
 }
 
-img[src="navigation.svg"] {
+img[alt="map-navigation"] {
   /* preserveAspectRatio="none" */
+  max-width: none;
   width: 722px;
   height: 578px;
 }
@@ -30,8 +31,9 @@ img[src="navigation.svg"] {
     min-width: 160px;
   }
 
-  img[src="navigation.svg"] {
+  img[alt="map-navigation"] {
     aspect-ratio: 5 / 4;
+    max-width: 100%;
     height: auto;
   }
 }

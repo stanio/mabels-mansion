@@ -78,7 +78,9 @@ figure > object { display: block; margin: auto }
 figcaption {
   font-style: italic;
 }
-img[alt="map-navigation"] { max-width: min(calc(100vw - 32px), 100%) }
+img[alt="map-navigation"] {
+  max-width: 100%;
+}
 td > img:focus, td > img:target {
   outline: 2px yellow dashed;
   scroll-margin: 2em 4ch;
@@ -190,5 +192,9 @@ html, body {
     height: auto;
     max-width: 256px;
     min-width: 176px;
+  }
+  img[alt="map-navigation"] {
+    aspect-ratio: 4 / 3;
+    height: auto;
   }
 }
