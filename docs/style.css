@@ -20,10 +20,10 @@ body {
 label:has(> :disabled) {
   color: GrayText;
 }
-.screens > tbody > tr > :where(td, th) {
+.screens > tbody > tr > td {
   padding: 0 0 4px 0;
 }
-.screens > tbody > tr:last-child > :where(td, th) {
+.screens > tbody > tr:last-child > td {
   padding-bottom: 0;
 }
 .screens > * > tr > th {
@@ -81,12 +81,71 @@ figcaption {
 img[alt="map-navigation"] {
   max-width: 100%;
 }
+td > img:hover {
+  outline: 1px dashed silver;
+}
 td > img:focus, td > img:target {
   outline: 2px yellow dashed;
   scroll-margin: 2em 4ch;
   scroll-margin: calc(1lh + 6px) calc(3ch + 10px + 8px);
   scroll-snap-align: center;
   scroll-snap-type: both proximity;
+}
+
+/*
+ * Zoom lens
+ */
+
+#map-options, .select-none {
+  -moz-user-select: none;
+  user-select: none;
+}
+
+.lens-focus > tbody > tr > td:focus-within,
+.lens-hover > tbody > tr > td:hover {
+  position: relative;
+}
+
+.lens-focus > tbody > tr > td > img:focus,
+.lens-hover > tbody > tr > td > img:hover {
+  position: absolute;
+  width: 150%;
+  height: 150%;
+  /* can't be negative */
+  top: 0;
+  left: 0;
+  /* percentages of the width */
+  margin-left: -25%;
+  margin-top: -18.75%; /* -25% height */
+  z-index: 10;
+
+  /* Size needs an animation vs. transition to have a starting keyframe of
+   * width: 100% (of the container), when the still width is dynamically
+   * calculated and min-width is applied. */
+  transition: margin-left .15s, margin-top .15s;
+  animation: zoomLens .15s;
+}
+
+@keyframes zoomLens {
+  from { width: 100%; height: 100%; }
+  to { width: 150%; height: 150%; }
+}
+
+.lens-focus > tbody > tr:first-child > td > img:focus,
+.lens-hover > tbody > tr:first-child > td > img:hover {
+  margin-top: 0;
+}
+
+.lens-focus > tbody > tr > *:first-child + td > img:focus,
+.lens-hover > tbody > tr > *:first-child + td > img:hover {
+  margin-left: 0;
+}
+
+.lens-focus > tbody > tr > td:last-child > img:focus,
+.lens-hover > tbody > tr > td:last-child > img:hover {
+  right: 0;
+  left: auto;
+  margin-left: 0;
 }
 
 h2:target, :target h2 { background-color: rgba(240, 240, 128, 0.2); }
@@ -101,10 +160,12 @@ h2:target, :target h2 { background-color: rgba(240, 240, 128, 0.2); }
 #game-map > thead {
   position: sticky;
   top: 0;
+  z-index: 20;
 }
 #game-map > tbody > tr > :first-child {
   position: sticky;
   left: 0;
+  z-index: 20;
 }
 #game-map > thead > tr > *,
 #game-map > tbody > tr > :first-child {
@@ -135,9 +196,14 @@ html, body {
   scroll-behavior: smooth;
 }
 
-@media (prefers-reduced-motion) {
+@media (prefers-reduced-motion: reduce) {
   html, body {
     scroll-behavior: auto;
+  }
+  .lens-focus td > img:focus,
+  .lens-hover td > img:hover {
+    transition: none;
+    animation: none;
   }
 }
 
@@ -196,5 +262,9 @@ html, body {
   img[alt="map-navigation"] {
     aspect-ratio: 4 / 3;
     height: auto;
+  }
+  .lens-focus tbody > tr > td > img:focus,
+  .lens-hover tbody > tr > td > img:hover {
+    max-width: none;
   }
 }

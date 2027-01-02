@@ -39,7 +39,8 @@ for Commodore 64 by <span itemprop="author">The Vortex</span>.</p>
 </noscript>
 
 <table id="game-map" class="screens" border="0">
-<caption>Map <label>(<input id="reveal-all" type="checkbox" disabled> Reveal all)</label></caption>
+<caption>Map <label class="select-none" hidden>(<input
+  id="reveal-all" type="checkbox" disabled> Reveal all)</label></caption>
 <thead>
   <tr>
     <td></td>
@@ -110,6 +111,13 @@ for Commodore 64 by <span itemprop="author">The Vortex</span>.</p>
 
   Area would be the map row, and rooms always numbered 1-5 from left to right.
   -->
+
+<aside id="map-options" hidden>
+  <p>Zoom lens:
+  <label><input type="radio" name="zoom-lens" value="" checked> None</label>
+  <label><input type="radio" name="zoom-lens" value="focus"> Focused</label>
+  <label><input type="radio" name="zoom-lens" value="hover"> Mouse over</label></p>
+</aside>
 
 <section>
   <h2>Map Navigation</h2>

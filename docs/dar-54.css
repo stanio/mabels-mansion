@@ -5,6 +5,12 @@
   height: 192px;
 }
 
+.lens-focus > tbody > tr > td > img:focus,
+.lens-hover > tbody > tr > td > img:hover {
+  /* percentage of the width */
+  margin-top: -20%; /* -25% height */
+}
+
 img[alt="map-navigation"] {
   /* preserveAspectRatio="none" */
   max-width: none;

@@ -1,7 +1,24 @@
 (() => {
   resetRooms();
   document.getElementById("reveal-all").disabled = false;
+  document.getElementById("reveal-all").parentNode.hidden = false;
   document.getElementById("reveal-all").onclick = resetRooms;
+
+  (function ZoomLens() {
+    let lensMode;
+    function setLensMode(mode) {
+      const map = document.getElementById("game-map").classList;
+      if (lensMode) map.remove("lens-" + lensMode);
+      if (mode) map.add("lens-" + mode);
+      lensMode = mode;
+    }
+    document.getElementById("map-options").hidden = false;
+    for (const opt of document.getElementsByName("zoom-lens")) {
+      opt.addEventListener("change", evt => setLensMode(evt.target.value));
+      if (opt.checked) lensMode = opt.value;
+    }
+    setLensMode(lensMode);
+  })();
 
   function ScrollPos(behavior) {
     this.top = 0;
